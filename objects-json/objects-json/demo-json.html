@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="demo-json.css">
+</head>
+<body>
+    <h1> Demostracion de JSON - ¿Para que sirve?</h1>
+
+    <div class="container">
+        <!-- Panel de JSON crudo-->
+        <div class="panel">
+            <h2> JSON (Texto)</h2>
+            <p> Asi se ve en texto plano</p>
+            <pre id="jsonRaw"></pre>
+        </div>
+
+        <!-- Panel de datos extraidos-->
+        <div class="panel">
+            <h2> Datos Utilizables</h2>
+            <p> Asi usamos los datos del JSON en nuestra app. </p>
+            <div id="datosExtraidos"></div>
+        </div>
+    </div>
+    <script>
+        const miJSON ={
+            "ejemplo_JSON": {
+                "descripcion": "Ejemplo de documento JSON con varios tipos de datos",
+                "datos": {
+                    "Nombre": "Cristian Aldhair Rosales Cibrian",
+                    "Edad": 16,
+                    "IsActive": true,
+                    "hobbies": ["guitarra", "futbol", "cantar", "programar"],
+                    "direccion":{
+                        "calle": "Paseo Del Valle",
+                        "ciudad": "Escobedo",
+                        "pais": "Mexico"
+                    },
+                    "contacto": null,
+                },
+                "nota": "Este ejemplo muestra como JSon se puede representar con diferentes tipos de datos"
+            }
+        };
+
+        document.getElementById('jsonRaw').textContent = JSON.stringify(miJSON, null,2);
+
+        const datos= miJSON.ejemplo_JSON.datos;
+        const datosDiv = document.getElementById('datosExtraidos');
+
+        datosDiv.innerHTML = `
+        <div class="datos-item">
+            <span class=label> Nombre:</span>
+            <span class=value> ${datos.Nombre}</span>
+        </div>
+        <div class="datos-item">
+            <span class=label> Edad:</span>
+            <span class=value> ${datos.Edad}</span>
+        </div>
+        <div class="datos-item">
+            <span class=label> Estado:</span>
+            <span class=value> ${datos.IsActive}</span>
+        </div>
+        <div class="datos-item">
+            <span class=label> Hobbies:</span>
+            <span class=value> ${datos.hobbies.join(', ')}</span>
+        </div>
+        <div class="datos-item">
+            <span class=label> Direccion:</span>
+            <span class=value> ${datos.direccion.calle},${datos.direccion.ciudad}, ${datos.direccion.pais}</span>
+        </div>
+        <div class="datos-item">
+            <span class=label> Contacto:</span>
+            <span class=value> ${datos.contacto || 'NO disponible'}</span>
+        </div>
+        `;
+
+    </script>
+</body>
+</html>

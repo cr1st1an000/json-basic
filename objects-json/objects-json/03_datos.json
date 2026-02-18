@@ -1,0 +1,44 @@
+{
+    "ejemplo_json":{
+        "description": "Ejemplo de un documento JSON con varios tipos de datos y estructuras anidadas",
+        "datos": {
+            "nombre":"Cristian Rosales",
+            "edad": 16,
+            "activo": true,
+            "hobbies": ["futbol", "guitarra", "cantar", "trabajar"],
+            "direction":{
+                "calle": "Paseo del Valle",
+                "ciudad": "Escobedo",
+                "pais": "Mexico"
+
+            },
+            "contacto": null
+
+        },
+        "nota": "Este ejemplo muestra como JSON puede representar diferentes tipos de datos y estructuras complejas"
+    },
+    "ejemplo_documento_mongodb":{
+        "description": "Ejemplo de un documento tipico en MongoDB, que utiliza BSON internamente",
+        "datos":{
+            "_id": "67f17f876bc78687776011",
+            "producto": "iPhone 17 Pro Max",
+            "precio": 20000,
+            "disponible": true,
+            "categorias": ["electronica", "telefonos", "iPhone"],
+            "especificaciones":{
+                "procesador": "Exynos 2100",
+                "ram": "8GB",
+                "almacenamiento": "128GB",
+                "pantalla": "6.2 pulgadas",
+                "bateria": "4000mAh"
+            },
+            "fecha_creacion": "2026-01-29T10:00:00Z",
+            "rewiews": [
+                {
+                    "usuario": "techlover",
+                    "comentario": "Excekente servicio y buen telefono"
+                }
+            ]
+        }
+    }
+}

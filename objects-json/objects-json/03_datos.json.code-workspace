@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../03_datos.json"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "objects-json"
+	}
+}
